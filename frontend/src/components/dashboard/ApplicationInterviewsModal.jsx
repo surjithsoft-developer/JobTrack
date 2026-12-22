@@ -61,6 +61,7 @@ function ApplicationInterviewsModal({
   const [interviewToUpdateStatus, setInterviewToUpdateStatus] = useState(null);
 
   const validApplicationId = Number(applicationId);
+
   const hasValidApplicationId =
     Number.isInteger(validApplicationId) && validApplicationId > 0;
 
@@ -86,21 +87,24 @@ function ApplicationInterviewsModal({
     error: statusUpdateError,
   } = useUpdateInterviewStatus();
 
-  // Lock background scrolling while the modal is mounted.
+  // Prevent background page scrolling while the history modal is open.
   useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
+    const body = document.body;
+    const previousOverflow = body.style.overflow;
 
-    document.body.style.overflow = "hidden";
+    body.style.overflow = "hidden";
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      body.style.overflow = previousOverflow;
     };
   }, []);
 
   const handleCloseModal = () => {
-    if (selectedInterview || interviewToDelete || interviewToUpdateStatus) {
-      return;
-    }
+    if (isDeleting || isUpdatingStatus) return;
+
+    setSelectedInterview(null);
+    setInterviewToDelete(null);
+    setInterviewToUpdateStatus(null);
 
     onClose?.();
   };
@@ -120,13 +124,13 @@ function ApplicationInterviewsModal({
   };
 
   const handleCancelDelete = () => {
-    if (!isDeleting) {
-      setInterviewToDelete(null);
-    }
+    if (isDeleting) return;
+
+    setInterviewToDelete(null);
   };
 
   const handleConfirmDelete = () => {
-    if (!interviewToDelete || isDeleting) return;
+    if (!interviewToDelete || isDeleting || !hasValidApplicationId) return;
 
     deleteInterview(
       {
@@ -150,13 +154,19 @@ function ApplicationInterviewsModal({
   };
 
   const handleCancelStatusUpdate = () => {
-    if (!isUpdatingStatus) {
-      setInterviewToUpdateStatus(null);
-    }
+    if (isUpdatingStatus) return;
+
+    setInterviewToUpdateStatus(null);
   };
 
   const handleConfirmStatusUpdate = () => {
-    if (!interviewToUpdateStatus || isUpdatingStatus) return;
+    if (
+      !interviewToUpdateStatus ||
+      isUpdatingStatus ||
+      !hasValidApplicationId
+    ) {
+      return;
+    }
 
     updateInterviewStatus(
       {
@@ -172,23 +182,28 @@ function ApplicationInterviewsModal({
     );
   };
 
+  const handleOverlayMouseDown = (event, closeHandler) => {
+    if (event.target === event.currentTarget) {
+      closeHandler();
+    }
+  };
+
   return (
     <>
       {/* Interview History Modal */}
       {createPortal(
         <div
           className="application-interviews-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              handleCloseModal();
-            }
-          }}
+          onMouseDown={(event) =>
+            handleOverlayMouseDown(event, handleCloseModal)
+          }
         >
           <section
             className="application-interviews-modal"
             role="dialog"
             aria-modal="true"
             aria-labelledby="application-interviews-title"
+            onMouseDown={(event) => event.stopPropagation()}
           >
             <header className="application-interviews-modal__header">
               <div>
@@ -207,6 +222,7 @@ function ApplicationInterviewsModal({
                 type="button"
                 className="application-interviews-modal__close"
                 onClick={handleCloseModal}
+                disabled={isDeleting || isUpdatingStatus}
                 aria-label="Close interview history"
               >
                 <X size={19} />
@@ -418,11 +434,9 @@ function ApplicationInterviewsModal({
         createPortal(
           <div
             className="delete-interview-overlay"
-            onMouseDown={(event) => {
-              if (event.target === event.currentTarget && !isDeleting) {
-                handleCancelDelete();
-              }
-            }}
+            onMouseDown={(event) =>
+              handleOverlayMouseDown(event, handleCancelDelete)
+            }
           >
             <section
               className="delete-interview-dialog"
@@ -430,6 +444,7 @@ function ApplicationInterviewsModal({
               aria-modal="true"
               aria-labelledby="delete-interview-title"
               aria-describedby="delete-interview-description"
+              onMouseDown={(event) => event.stopPropagation()}
             >
               <div className="delete-interview-dialog__icon">
                 <AlertTriangle size={23} />
@@ -495,11 +510,9 @@ function ApplicationInterviewsModal({
         createPortal(
           <div
             className="update-interview-status-overlay"
-            onMouseDown={(event) => {
-              if (event.target === event.currentTarget && !isUpdatingStatus) {
-                handleCancelStatusUpdate();
-              }
-            }}
+            onMouseDown={(event) =>
+              handleOverlayMouseDown(event, handleCancelStatusUpdate)
+            }
           >
             <section
               className="update-interview-status-dialog"
@@ -507,6 +520,7 @@ function ApplicationInterviewsModal({
               aria-modal="true"
               aria-labelledby="update-interview-status-title"
               aria-describedby="update-interview-status-description"
+              onMouseDown={(event) => event.stopPropagation()}
             >
               <div className="update-interview-status-dialog__icon">
                 {interviewToUpdateStatus.newStatus === "COMPLETED" ? (

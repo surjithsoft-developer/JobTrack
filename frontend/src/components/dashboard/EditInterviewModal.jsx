@@ -36,6 +36,13 @@ function InterviewDateTimePicker({ value, onChange, disabled }) {
     initialTime ? initialTime.slice(3, 5) : "",
   );
 
+  const [currentMonth, setCurrentMonth] = useState(
+    initialDate ? new Date(`${initialDate}T12:00:00`) : new Date(),
+  );
+
+  const triggerRef = useRef(null);
+  const pickerRef = useRef(null);
+
   const hours = Array.from({ length: 24 }, (_, index) =>
     String(index).padStart(2, "0"),
   );
@@ -43,13 +50,6 @@ function InterviewDateTimePicker({ value, onChange, disabled }) {
   const minutes = Array.from({ length: 60 }, (_, index) =>
     String(index).padStart(2, "0"),
   );
-
-  const [currentMonth, setCurrentMonth] = useState(
-    initialDate ? new Date(`${initialDate}T12:00:00`) : new Date(),
-  );
-
-  const triggerRef = useRef(null);
-  const pickerRef = useRef(null);
 
   const year = currentMonth.getFullYear();
   const month = currentMonth.getMonth();
@@ -91,6 +91,20 @@ function InterviewDateTimePicker({ value, onChange, disabled }) {
       document.removeEventListener("keydown", handleEscape);
     };
   }, []);
+
+  useEffect(() => {
+    const nextDate = value ? value.split("T")[0] : "";
+    const nextTime = value ? value.split("T")[1] : "";
+
+    setSelectedDate(nextDate);
+    setSelectedTime(nextTime);
+    setSelectedHour(nextTime ? nextTime.slice(0, 2) : "");
+    setSelectedMinute(nextTime ? nextTime.slice(3, 5) : "");
+
+    if (nextDate) {
+      setCurrentMonth(new Date(`${nextDate}T12:00:00`));
+    }
+  }, [value]);
 
   const completeSelection = (date, time) => {
     if (!date || !time) return;
@@ -210,7 +224,7 @@ function InterviewDateTimePicker({ value, onChange, disabled }) {
                 <button
                   key={date}
                   type="button"
-                  disabled={date < todayString}
+                  disabled={date < todayString || disabled}
                   className={
                     selectedDate === date
                       ? "jt-datetime__day jt-datetime__day--selected"
@@ -325,10 +339,6 @@ function EditInterviewModal({ interview, applicationId, onClose }) {
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-
-    document.body.style.overflow = "hidden";
-
     const handleKeyDown = (event) => {
       if (event.key === "Escape" && !updateInterview.isPending) {
         onClose();
@@ -338,7 +348,6 @@ function EditInterviewModal({ interview, applicationId, onClose }) {
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [onClose, updateInterview.isPending]);

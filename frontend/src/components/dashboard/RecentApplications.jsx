@@ -13,7 +13,6 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-// NEW: Render interview modals outside the dashboard layout
 import { createPortal } from "react-dom";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -254,27 +253,12 @@ function RecentApplications() {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [sortBy, setSortBy] = useState("newest");
-
   const [currentPage, setCurrentPage] = useState(1);
 
   const [selectedInterviewApplication, setSelectedInterviewApplication] =
     useState(null);
 
   const [interviewModalType, setInterviewModalType] = useState(null);
-
-  // FIX: Prevent background scrolling while an interview modal is open
-
-  useEffect(() => {
-    if (!interviewModalType) return;
-
-    const previousOverflow = document.body.style.overflow;
-
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [interviewModalType]);
 
   const ITEMS_PER_PAGE = 5;
 
@@ -319,7 +303,7 @@ function RecentApplications() {
       }
 
       if (sortBy === "title") {
-        return (a.jobTitle || "").localeCompare(a.jobTitle || "", undefined, {
+        return (a.jobTitle || "").localeCompare(b.jobTitle || "", undefined, {
           sensitivity: "base",
         });
       }
@@ -610,8 +594,6 @@ function RecentApplications() {
         </>
       )}
 
-      {/* FIX: Schedule Interview modal */}
-
       {selectedInterviewApplication &&
         interviewModalType === "schedule" &&
         createPortal(
@@ -622,20 +604,13 @@ function RecentApplications() {
           document.body,
         )}
 
-      {/* FIX: Interview History modal */}
-
-      {/* FIX: Pass application ID and title correctly */}
-
-      {selectedInterviewApplication &&
-        interviewModalType === "history" &&
-        createPortal(
-          <ApplicationInterviewsModal
-            applicationId={selectedInterviewApplication.id}
-            applicationTitle={selectedInterviewApplication.jobTitle}
-            onClose={closeInterviewModal}
-          />,
-          document.body,
-        )}
+      {selectedInterviewApplication && interviewModalType === "history" && (
+        <ApplicationInterviewsModal
+          applicationId={selectedInterviewApplication.id}
+          applicationTitle={selectedInterviewApplication.jobTitle}
+          onClose={closeInterviewModal}
+        />
+      )}
     </section>
   );
 }
