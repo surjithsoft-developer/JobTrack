@@ -1,0 +1,764 @@
+.application-interviews-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(12, 16, 26, 0.58);
+  backdrop-filter: blur(7px);
+  animation: application-interviews-overlay-enter 180ms ease;
+}
+
+.application-interviews-modal {
+  width: 100%;
+  max-width: 650px;
+  max-height: min(90vh, 800px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-primary);
+  border-radius: 20px;
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+  animation: application-interviews-modal-enter 220ms ease;
+}
+
+/* Header */
+
+.application-interviews-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 26px 20px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.application-interviews-modal__icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 13px;
+  border-radius: 13px;
+  background: rgba(241, 91, 49, 0.11);
+  color: var(--brand-primary);
+}
+
+.application-interviews-modal__header h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.application-interviews-modal__header p {
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.application-interviews-modal__header p strong {
+  color: var(--text-primary);
+}
+
+.application-interviews-modal__close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.application-interviews-modal__close:hover {
+  background: var(--surface-tertiary);
+  color: var(--text-primary);
+}
+
+/* Modal body */
+
+.application-interviews-modal__body {
+  min-height: 180px;
+  padding: 22px 26px 26px;
+  overflow-y: auto;
+}
+
+.application-interviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Interview card */
+
+.application-interview-card {
+  padding: 17px;
+  border: 1px solid var(--border-primary);
+  border-radius: 14px;
+  background: var(--surface-secondary);
+  transition: border-color 160ms ease;
+}
+
+.application-interview-card:hover {
+  border-color: rgba(241, 91, 49, 0.35);
+}
+
+.application-interview-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.application-interview-card__top h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.application-interview-card__top p {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Interview status badges */
+
+.application-interview-card__status {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: var(--surface-tertiary);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.application-interview-card__status--scheduled {
+  background: rgba(59, 130, 246, 0.11);
+  color: #4285e8;
+}
+
+.application-interview-card__status--completed {
+  background: rgba(34, 160, 105, 0.12);
+  color: #21976a;
+}
+
+.application-interview-card__status--cancelled {
+  background: rgba(220, 70, 70, 0.11);
+  color: #d94b4b;
+}
+
+/* Interview details */
+
+.application-interview-card__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.application-interview-card__details > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.application-interview-card__details svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--brand-primary);
+}
+
+/* Interview notes */
+
+.application-interview-card__notes {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface-tertiary);
+  color: var(--text-secondary);
+}
+
+.application-interview-card__notes svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.application-interview-card__notes p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Meeting link */
+
+.application-interview-card__meeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 9px 12px;
+  border: 1px solid rgba(241, 91, 49, 0.25);
+  border-radius: 9px;
+  background: rgba(241, 91, 49, 0.08);
+  color: var(--brand-primary);
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: all 160ms ease;
+}
+
+.application-interview-card__meeting:hover {
+  background: rgba(241, 91, 49, 0.15);
+}
+
+/* Interview actions */
+
+.application-interview-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-primary);
+}
+
+.application-interview-card__actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid var(--border-primary);
+  border-radius: 9px;
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.application-interview-card__actions button:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.application-interview-card__actions button:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+.application-interview-card__actions .application-interview-card__delete {
+  color: #dc4545;
+  border-color: rgba(220, 69, 69, 0.2);
+}
+
+.application-interview-card__actions .application-interview-card__delete:hover {
+  background: rgba(220, 69, 69, 0.08);
+  border-color: #dc4545;
+}
+
+/* Loading, error and empty states */
+
+.application-interviews-state {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.application-interviews-state > svg {
+  color: var(--text-muted);
+}
+
+.application-interviews-state h3 {
+  margin: 2px 0 0;
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.application-interviews-state p {
+  max-width: 320px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.application-interviews-state button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 7px;
+  padding: 9px 13px;
+  border: 1px solid var(--border-primary);
+  border-radius: 9px;
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.application-interviews-state button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.application-interviews-spinner {
+  width: 29px;
+  height: 29px;
+  border: 3px solid var(--border-primary);
+  border-top-color: var(--brand-primary);
+  border-radius: 50%;
+  animation: application-interviews-spin 750ms linear infinite;
+}
+
+/* Delete confirmation dialog */
+
+.delete-interview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(5px);
+}
+
+.delete-interview-dialog {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  border: 1px solid var(--border-primary);
+  border-radius: 18px;
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+  animation: deleteInterviewEnter 0.2s ease;
+}
+
+.delete-interview-dialog__icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 13px;
+  background: rgba(220, 69, 69, 0.1);
+  color: #dc4545;
+}
+
+.delete-interview-dialog h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.delete-interview-dialog > p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.delete-interview-dialog__error {
+  margin-top: 14px !important;
+  color: #dc4545 !important;
+}
+
+.delete-interview-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.delete-interview-dialog__actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 9px 14px;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.delete-interview-dialog__cancel {
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+}
+
+.delete-interview-dialog__cancel:hover {
+  background: var(--surface-tertiary);
+}
+
+.delete-interview-dialog__confirm {
+  background: #dc4545;
+  border-color: #dc4545 !important;
+  color: #fff;
+}
+
+.delete-interview-dialog__confirm:hover:not(:disabled) {
+  background: #c93636;
+}
+
+.delete-interview-dialog__actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.delete-interview-spinner {
+  animation: deleteInterviewSpin 1s linear infinite;
+}
+
+/* Complete / Cancel confirmation dialog */
+
+.update-interview-status-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1003;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(5px);
+  animation: application-interviews-overlay-enter 180ms ease;
+}
+
+.update-interview-status-dialog {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  border: 1px solid var(--border-primary);
+  border-radius: 18px;
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+  animation: deleteInterviewEnter 200ms ease;
+}
+
+.update-interview-status-dialog__icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 13px;
+  background: rgba(241, 91, 49, 0.11);
+  color: var(--brand-primary);
+}
+
+.update-interview-status-dialog h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.update-interview-status-dialog > p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.update-interview-status-dialog > p strong {
+  color: var(--text-primary);
+}
+
+.update-interview-status-dialog__error {
+  margin-top: 14px !important;
+  color: #dc4545 !important;
+  font-size: 13px !important;
+}
+
+.update-interview-status-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.update-interview-status-dialog__actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 9px 15px;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.update-interview-status-dialog__cancel {
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+}
+
+.update-interview-status-dialog__cancel:hover:not(:disabled) {
+  background: var(--surface-tertiary);
+}
+
+.update-interview-status-dialog__confirm {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary) !important;
+  color: #fff;
+}
+
+.update-interview-status-dialog__confirm:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.update-interview-status-dialog__actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.update-interview-status-dialog__actions button:focus-visible,
+.delete-interview-dialog__actions button:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+/* Animations */
+
+@keyframes application-interviews-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes application-interviews-overlay-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes application-interviews-modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes deleteInterviewSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes deleteInterviewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 600px) {
+  .application-interviews-overlay {
+    padding: 10px;
+  }
+
+  .application-interviews-modal {
+    max-height: 94vh;
+    border-radius: 16px;
+  }
+
+  .application-interviews-modal__header,
+  .application-interviews-modal__body {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .application-interview-card__details {
+    grid-template-columns: 1fr;
+  }
+
+  .application-interview-card__actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .delete-interview-dialog,
+  .update-interview-status-dialog {
+    padding: 22px;
+  }
+
+  .delete-interview-dialog__actions,
+  .update-interview-status-dialog__actions {
+    flex-direction: column-reverse;
+  }
+
+  .delete-interview-dialog__actions button,
+  .update-interview-status-dialog__actions button {
+    width: 100%;
+  }
+
+  .application-interview-card__actions button {
+    flex: 1 1 auto;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .application-interviews-overlay,
+  .application-interviews-modal,
+  .application-interviews-spinner,
+  .delete-interview-dialog,
+  .delete-interview-spinner,
+  .update-interview-status-overlay,
+  .update-interview-status-dialog {
+    animation: none;
+  }
+
+  .application-interviews-modal *,
+  .application-interview-card,
+  .application-interview-card__actions button,
+  .application-interview-card__meeting,
+  .delete-interview-dialog__actions button,
+  .update-interview-status-dialog__actions button {
+    transition: none !important;
+  }
+}
+/* =========================================
+   JOBTRACK - INTERVIEW HISTORY MODAL FIX
+========================================= */
+
+/* Keep overlay within the viewport */
+
+.application-interviews-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 10000;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px;
+  overflow: hidden;
+}
+
+/* Keep modal centered */
+
+.application-interviews-modal {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 650px;
+
+  max-height: min(800px, calc(100dvh - 32px));
+
+  min-height: 0;
+  margin: 0;
+
+  overflow: hidden;
+}
+
+/* Header remains visible */
+
+.application-interviews-modal__header {
+  flex-shrink: 0;
+}
+
+/* Interview history scrolls internally */
+
+.application-interviews-modal__body {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .application-interviews-overlay {
+    padding: 10px;
+  }
+
+  .application-interviews-modal {
+    max-height: calc(100dvh - 20px);
+    border-radius: 16px;
+  }
+
+  .application-interviews-modal__header {
+    padding: 16px;
+  }
+
+  .application-interviews-modal__body {
+    padding: 16px;
+  }
+
+  .application-interview-card__details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

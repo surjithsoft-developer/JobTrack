@@ -1,0 +1,189 @@
+/* NEW: Inter font for JobTrack */
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================
+   JOBTRACK — GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+  font-family: "Inter", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Brand */
+  --brand-primary: #f15b31;
+  --brand-secondary: #ff9565;
+  --brand-hover: #dc4924;
+
+  /* Light theme */
+  --app-bg: #f8f7f5;
+  --surface-primary: #ffffff;
+  --surface-secondary: #fffaf7;
+  --surface-tertiary: #f2efec;
+
+  --text-primary: #202638;
+  --text-secondary: #737887;
+  --text-muted: #a0a3ad;
+
+  --border-primary: #eae6e2;
+  --border-secondary: rgba(32, 38, 56, 0.07);
+
+  /* Effects */
+  --shadow-sm: 0 2px 8px rgba(32, 38, 56, 0.04);
+  --shadow-md: 0 8px 24px rgba(32, 38, 56, 0.06);
+  --shadow-lg: 0 16px 40px rgba(32, 38, 56, 0.09);
+
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-blur: 18px;
+
+  /* Status */
+  --status-success: #35a879;
+  --status-warning: #e9a23b;
+  --status-danger: #df6868;
+  --status-info: #6287db;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* Motion */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+
+  color-scheme: light;
+}
+
+/* DARK THEME */
+
+[data-theme="dark"] {
+  --app-bg: #141722;
+  --surface-primary: #1d2230;
+  --surface-secondary: #242a39;
+  --surface-tertiary: #2b3242;
+
+  --text-primary: #f1f3f7;
+  --text-secondary: #b0b6c4;
+  --text-muted: #858d9e;
+
+  --border-primary: rgba(255, 255, 255, 0.09);
+  --border-secondary: rgba(255, 255, 255, 0.06);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.3);
+
+  --glass-bg: rgba(29, 34, 48, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.07);
+
+  color-scheme: dark;
+}
+
+/* GLOBAL RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--app-bg);
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  transition:
+    background-color var(--transition-normal),
+    color var(--transition-normal);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ACCESSIBILITY */
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(241, 91, 49, 0.2);
+  color: inherit;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   JOBTRACK — CIRCULAR THEME REVEAL
+========================================= */
+
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 0.7s ease-out;
+  z-index: 2;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+
+  to {
+    clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

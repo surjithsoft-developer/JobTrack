@@ -1,0 +1,738 @@
+/* =========================================
+   JOBTRACK PREMIUM ANALYTICS
+========================================= */
+
+.analytics-page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 100%;
+  min-width: 0;
+  padding: 30px;
+  color: var(--text-primary);
+}
+
+/* HEADER */
+
+.analytics-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.analytics-eyebrow,
+.analytics-section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent-color);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.analytics-header h1 {
+  margin: 8px 0 0;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.analytics-header p {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* =========================================
+   STAT CARDS
+========================================= */
+
+.analytics-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.analytics-stat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  min-width: 0;
+  min-height: 185px;
+  overflow: hidden;
+  padding: 23px;
+  text-align: left;
+  color: var(--text-primary);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 19px;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.analytics-stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+.analytics-stat-card:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+.analytics-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.analytics-stat-icon,
+.analytics-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  transition: transform 0.25s ease;
+}
+
+.analytics-stat-card:hover .analytics-stat-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.analytics-stat-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  color: var(--text-secondary);
+  border-radius: 9px;
+  transition: all 0.25s ease;
+}
+
+.analytics-stat-card:hover .analytics-stat-arrow {
+  color: var(--text-primary);
+  background: var(--app-bg);
+  transform: translate(3px, -3px);
+}
+
+.analytics-stat-content {
+  position: relative;
+  z-index: 1;
+}
+
+.analytics-stat-content p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.analytics-stat-content h2 {
+  margin: 8px 0 6px;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-stat-description {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.analytics-stat-decoration {
+  position: absolute;
+  right: -48px;
+  bottom: -55px;
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  opacity: 0.09;
+  transition: transform 0.3s ease;
+}
+
+.analytics-stat-card:hover .analytics-stat-decoration {
+  transform: scale(1.5);
+}
+
+.analytics-stat-card--applications .analytics-stat-icon {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.13);
+}
+.analytics-stat-card--applications .analytics-stat-decoration {
+  background: #f59e0b;
+}
+
+.analytics-stat-card--interviews .analytics-stat-icon {
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.13);
+}
+.analytics-stat-card--interviews .analytics-stat-decoration {
+  background: #3b82f6;
+}
+
+.analytics-stat-card--offers .analytics-stat-icon {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.13);
+}
+.analytics-stat-card--offers .analytics-stat-decoration {
+  background: #10b981;
+}
+
+.analytics-stat-card--rate .analytics-stat-icon {
+  color: #a78bfa;
+  background: rgba(167, 139, 250, 0.13);
+}
+.analytics-stat-card--rate .analytics-stat-decoration {
+  background: #a78bfa;
+}
+
+/* =========================================
+   CHART SECTIONS
+========================================= */
+
+.analytics-section {
+  min-width: 0;
+  padding: 26px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.025);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.analytics-section:hover {
+  border-color: var(--accent-color);
+  box-shadow: 0 9px 25px rgba(0, 0, 0, 0.06);
+}
+
+.analytics-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.analytics-section-heading h2 {
+  margin: 7px 0 0;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+.analytics-section-heading p {
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.analytics-heading-icon {
+  flex-shrink: 0;
+}
+
+.analytics-heading-icon--orange {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.analytics-heading-icon--blue {
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.analytics-heading-icon--green {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+/* =========================================
+   CHARTS
+========================================= */
+
+.analytics-chart {
+  width: 100%;
+  height: 310px;
+  min-width: 0;
+}
+
+.analytics-monthly-chart {
+  height: 320px;
+}
+
+.analytics-interview-chart {
+  height: 300px;
+}
+
+.analytics-donut-chart {
+  width: 245px;
+  height: 245px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   DONUT LEGEND
+========================================= */
+
+.analytics-status-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 70px;
+  min-height: 250px;
+  padding: 5px 0;
+}
+
+.analytics-status-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: min(100%, 300px);
+}
+
+.analytics-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.analytics-legend-item:hover {
+  background: var(--app-bg);
+  border-color: var(--border-color);
+}
+
+.analytics-legend-dot {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(128, 128, 128, 0.07);
+}
+
+.analytics-legend-label {
+  flex: 1;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.analytics-legend-item strong {
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   CUSTOM TOOLTIP
+========================================= */
+
+.analytics-custom-tooltip {
+  min-width: 145px;
+  padding: 13px 15px;
+  color: var(--text-primary);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+}
+
+.analytics-tooltip-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.analytics-tooltip-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.analytics-tooltip-value strong {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.analytics-tooltip-value > span:last-child {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.analytics-tooltip-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* =========================================
+   EMPTY / LOADING / ERROR
+========================================= */
+
+.analytics-empty-chart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 25px;
+  color: var(--text-secondary);
+  background: var(--app-bg);
+  border: 1px dashed var(--border-color);
+  border-radius: 13px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.analytics-loading,
+.analytics-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+  gap: 13px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.analytics-loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: analytics-spin 0.8s linear infinite;
+}
+
+@keyframes analytics-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.analytics-error h2 {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.analytics-error p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.analytics-retry-button {
+  margin-top: 8px;
+  padding: 11px 20px;
+  color: white;
+  background: var(--accent-color);
+  border: none;
+  border-radius: 9px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.analytics-retry-button:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .analytics-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analytics-status-layout {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 700px) {
+  .analytics-page {
+    gap: 19px;
+    padding: 18px;
+  }
+
+  .analytics-section {
+    padding: 19px;
+  }
+
+  .analytics-status-layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .analytics-status-legend {
+    width: 100%;
+  }
+
+  .analytics-donut-chart {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .analytics-header h1 {
+    font-size: 25px;
+  }
+
+  .analytics-stats {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .analytics-stat-card {
+    min-height: 165px;
+  }
+
+  .analytics-chart,
+  .analytics-monthly-chart,
+  .analytics-interview-chart {
+    height: 250px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .analytics-stat-card,
+  .analytics-stat-icon,
+  .analytics-stat-arrow,
+  .analytics-stat-decoration,
+  .analytics-legend-item,
+  .analytics-section {
+    transition: none;
+  }
+
+  .analytics-loading-spinner {
+    animation-duration: 2s;
+  }
+}
+
+/* =========================================
+   SCROLL-TRIGGERED ANIMATIONS
+   Visible by default — animations enhance
+   the experience when sections are revealed.
+========================================= */
+
+.analytics-reveal {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+.analytics-reveal.analytics-revealed {
+  animation: analytics-section-enter 0.85s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes analytics-section-enter {
+  from {
+    opacity: 0.65;
+    transform: translateY(35px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   MONTHLY APPLICATION CHART
+========================================= */
+
+.analytics-monthly-section .analytics-section-heading {
+  opacity: 1;
+  transform: none;
+}
+
+.analytics-monthly-section.analytics-revealed .analytics-section-heading {
+  animation: analytics-heading-enter 0.7s ease both;
+}
+
+@keyframes analytics-heading-enter {
+  from {
+    opacity: 0.5;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================
+   APPLICATION STATUS DONUT
+========================================= */
+
+.analytics-donut-chart {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.analytics-donut-chart.analytics-donut-rotate {
+  animation: analytics-donut-enter 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes analytics-donut-enter {
+  from {
+    opacity: 0.4;
+    transform: rotate(-90deg) scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* Legend items */
+
+.analytics-legend-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.analytics-application-section.analytics-revealed .analytics-legend-item {
+  animation: analytics-legend-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--legend-index, 0) * 100ms);
+}
+
+@keyframes analytics-legend-enter {
+  from {
+    opacity: 0.4;
+    transform: translateX(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================
+   INTERVIEW STATUS CHART
+========================================= */
+
+.analytics-interview-section .analytics-section-heading {
+  opacity: 1;
+  transform: none;
+}
+
+.analytics-interview-chart {
+  opacity: 1;
+  transform: none;
+}
+
+.analytics-interview-section.analytics-revealed .analytics-section-heading {
+  animation: analytics-heading-enter 0.7s ease both;
+}
+
+.analytics-interview-section.analytics-revealed .analytics-interview-chart {
+  animation: analytics-interview-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.15s;
+}
+
+@keyframes analytics-interview-enter {
+  from {
+    opacity: 0.5;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   STAT CARD ENTRANCE
+========================================= */
+
+.analytics-stat-card {
+  animation: analytics-card-enter 0.7s both;
+  animation-delay: calc(var(--card-index, 0) * 100ms);
+}
+
+@keyframes analytics-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   SHARP INTERVIEW BAR CORNERS
+========================================= */
+
+.analytics-interview-chart .recharts-bar-rectangle path {
+  rx: 0;
+  ry: 0;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .analytics-reveal,
+  .analytics-reveal.analytics-revealed,
+  .analytics-donut-chart,
+  .analytics-donut-chart.analytics-donut-rotate,
+  .analytics-legend-item,
+  .analytics-interview-chart,
+  .analytics-interview-section .analytics-section-heading,
+  .analytics-monthly-section .analytics-section-heading,
+  .analytics-stat-card {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+/* =========================================
+   JOBTRACK - REMOVE CHART TAP OUTLINE
+========================================= */
+
+/* Remove focus outline after mouse clicks or mobile taps */
+.recharts-wrapper *:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Preserve a visible indicator for keyboard navigation */
+.recharts-wrapper *:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}

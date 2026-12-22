@@ -1,0 +1,1336 @@
+/* =========================================
+   RECENT APPLICATIONS - MAIN SECTION
+========================================= */
+
+.recent-applications {
+  width: 100%;
+  min-width: 0;
+  margin-top: 28px;
+  padding: 26px;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.recent-applications__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.recent-applications__header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.recent-applications__header p {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.recent-applications__count {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 20px;
+  background: var(--surface-tertiary);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================================
+   APPLICATION LIST
+========================================= */
+
+.recent-applications__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* =========================================
+   APPLICATION CARD
+========================================= */
+
+.recent-application-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  padding: 19px 20px;
+  box-sizing: border-box;
+
+  border: 1px solid var(--border-secondary);
+  border-radius: 15px;
+  background: var(--surface-secondary);
+
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.recent-application-card:hover {
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   APPLICATION MAIN CONTENT
+========================================= */
+
+.recent-application-card__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  flex: 1;
+  min-width: 0;
+}
+
+.recent-application-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 46px;
+  height: 46px;
+
+  border-radius: 13px;
+  background: rgba(241, 91, 49, 0.1);
+  color: var(--brand-primary);
+}
+
+.recent-application-card__details {
+  flex: 1;
+  min-width: 0;
+}
+
+.recent-application-card__details h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.recent-application-card__company {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* =========================================
+   APPLICATION METADATA
+========================================= */
+
+.recent-application-card__metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 15px;
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.recent-application-card__metadata span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.recent-application-card__metadata svg {
+  flex-shrink: 0;
+}
+
+.recent-application-card__salary {
+  margin: 10px 0 0;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* =========================================
+   APPLICATION ACTIONS
+========================================= */
+
+.recent-application-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   STATUS DROPDOWN
+========================================= */
+
+.recent-application-card__actions select {
+  appearance: none;
+  -webkit-appearance: none;
+
+  min-width: 145px;
+  padding: 10px 36px 10px 13px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  outline: none;
+
+  background-color: var(--surface-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23737887' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.recent-application-card__actions select:hover {
+  border-color: var(--brand-primary);
+}
+
+.recent-application-card__actions select:focus-visible {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 4px rgba(241, 91, 49, 0.12);
+}
+
+.recent-application-card__actions select:active {
+  transform: scale(0.98);
+}
+
+.recent-application-card__actions select:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
+
+.recent-application-card__actions select option {
+  background: var(--surface-primary);
+  color: var(--text-primary);
+}
+
+/* =========================================
+   JOB POSTING LINK
+========================================= */
+
+.recent-application-card__actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid var(--border-secondary);
+  border-radius: 10px;
+
+  background: var(--surface-tertiary);
+  color: var(--text-secondary);
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.recent-application-card__actions a:hover {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.recent-application-card__actions a:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   EMPTY AND ERROR STATES
+========================================= */
+
+.recent-applications__empty,
+.recent-applications__message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  min-height: 180px;
+  padding: 32px 20px;
+
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.recent-applications__empty > svg {
+  color: var(--brand-primary);
+}
+
+.recent-applications__empty h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.recent-applications__empty p,
+.recent-applications__message p {
+  max-width: 360px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.recent-applications__message button {
+  margin-top: 5px;
+  padding: 10px 17px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: var(--brand-primary);
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.recent-applications__message button:hover {
+  background: var(--brand-hover);
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+  .recent-applications {
+    margin-top: 24px;
+    padding: 22px;
+  }
+
+  .recent-application-card {
+    gap: 15px;
+    padding: 17px;
+  }
+
+  .recent-application-card__main {
+    gap: 12px;
+  }
+
+  .recent-application-card__actions select {
+    min-width: 130px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+  .recent-applications {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .recent-applications__header {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .recent-applications__header h2 {
+    font-size: 18px;
+  }
+
+  .recent-applications__header p {
+    font-size: 12px;
+  }
+
+  .recent-applications__count {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .recent-applications__list {
+    gap: 11px;
+  }
+
+  .recent-application-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 13px;
+  }
+
+  .recent-application-card__main {
+    gap: 12px;
+  }
+
+  .recent-application-card__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .recent-application-card__details h3 {
+    font-size: 14px;
+  }
+
+  .recent-application-card__company {
+    font-size: 12px;
+  }
+
+  .recent-application-card__metadata {
+    gap: 8px 12px;
+    margin-top: 10px;
+    font-size: 11px;
+  }
+
+  .recent-application-card__salary {
+    margin-top: 8px;
+    font-size: 11px;
+  }
+
+  .recent-application-card__actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-secondary);
+  }
+
+  .recent-application-card__actions select {
+    flex: 1;
+    min-width: 0;
+    max-width: 220px;
+    min-height: 40px;
+  }
+
+  .recent-application-card__actions a {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .recent-applications {
+    padding: 14px;
+  }
+
+  .recent-applications__header h2 {
+    font-size: 16px;
+  }
+
+  .recent-application-card {
+    padding: 13px;
+  }
+
+  .recent-application-card__main {
+    gap: 10px;
+  }
+
+  .recent-application-card__metadata {
+    gap: 7px 10px;
+  }
+
+  .recent-application-card__actions select {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .recent-application-card,
+  .recent-application-card__actions select,
+  .recent-application-card__actions a,
+  .recent-applications__message button {
+    transition: none;
+  }
+
+  .recent-application-card:hover,
+  .recent-application-card__actions a:hover,
+  .recent-application-card__actions select:active {
+    transform: none;
+  }
+}
+
+/* =========================================
+   CUSTOM STATUS DROPDOWN
+========================================= */
+
+.status-dropdown {
+  position: relative;
+  width: 158px;
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+.status-dropdown__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 42px;
+  padding: 0 13px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 11px;
+
+  background: var(--surface-primary);
+  color: var(--text-primary);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.status-dropdown__trigger:hover,
+.status-dropdown__trigger[aria-expanded="true"] {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(241, 91, 49, 0.08);
+}
+
+.status-dropdown__trigger:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+.status-dropdown__trigger:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.status-dropdown__current,
+.status-dropdown__option-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.status-dropdown__dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.status-dropdown__dot--applied {
+  background: #3b9be8;
+}
+
+.status-dropdown__dot--interview {
+  background: #a78bfa;
+}
+
+.status-dropdown__dot--offer {
+  background: #22b981;
+}
+
+.status-dropdown__dot--rejected {
+  background: #ef6b72;
+}
+
+.status-dropdown__chevron {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: transform 0.25s ease;
+}
+
+.status-dropdown__chevron--open {
+  transform: rotate(180deg);
+}
+
+.status-dropdown__loader {
+  animation: status-dropdown-spin 0.8s linear infinite;
+}
+
+@keyframes status-dropdown-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Dropdown menu */
+
+.status-dropdown__menu {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+
+  width: 205px;
+  padding: 8px;
+
+  background: var(--surface-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 13px;
+
+  box-shadow: var(--shadow-lg, 0 12px 35px rgba(0, 0, 0, 0.2));
+
+  z-index: 100;
+  transform: translateY(-50%);
+  transform-origin: right center;
+
+  animation: status-dropdown-enter 0.2s ease-out;
+}
+
+@keyframes status-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translate(8px, -50%) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, -50%) scale(1);
+  }
+}
+
+.status-dropdown__label {
+  margin: 5px 9px 8px;
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.status-dropdown__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 39px;
+  padding: 0 10px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    padding 0.18s ease;
+}
+
+.status-dropdown__option:hover {
+  padding-left: 13px;
+  background: var(--surface-tertiary);
+  color: var(--text-primary);
+}
+
+.status-dropdown__option--active {
+  background: rgba(241, 91, 49, 0.09);
+  color: var(--brand-primary);
+}
+
+.status-dropdown__option--active:hover {
+  background: rgba(241, 91, 49, 0.14);
+  color: var(--brand-primary);
+}
+
+.status-dropdown__option:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: -2px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .status-dropdown {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .status-dropdown__menu {
+    width: 100%;
+    min-width: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dropdown__trigger,
+  .status-dropdown__chevron,
+  .status-dropdown__option {
+    transition: none;
+  }
+
+  .status-dropdown__menu {
+    animation: none;
+  }
+
+  .status-dropdown__loader {
+    animation-duration: 2s;
+  }
+}
+
+/* =========================================
+   SEARCH, FILTER AND SORT TOOLBAR
+========================================= */
+
+.recent-applications__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.recent-applications__search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 220px;
+  max-width: 420px;
+  min-height: 43px;
+  gap: 10px;
+  padding: 0 13px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 11px;
+  background: var(--surface-secondary);
+  color: var(--text-muted);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.recent-applications__search:focus-within {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(241, 91, 49, 0.08);
+}
+
+.recent-applications__search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+}
+
+.recent-applications__search input::placeholder {
+  color: var(--text-muted);
+}
+
+.recent-applications__search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.recent-applications__search button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.recent-applications__filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.recent-applications__filter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 11px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+
+  transition: border-color 0.2s ease;
+}
+
+.recent-applications__filter:focus-within {
+  border-color: var(--brand-primary);
+}
+
+.recent-applications__filter select {
+  max-width: 150px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recent-applications__filter select option {
+  background: var(--surface-primary);
+  color: var(--text-primary);
+}
+
+.recent-applications__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 10px;
+
+  border: none;
+  border-radius: 9px;
+  background: rgba(241, 91, 49, 0.09);
+  color: var(--brand-primary);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.recent-applications__clear:hover {
+  background: rgba(241, 91, 49, 0.16);
+}
+
+/* Results count */
+
+.recent-applications__results {
+  margin: 0 0 13px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Empty state reset button */
+
+.recent-applications__reset {
+  margin-top: 7px;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 8px;
+  background: var(--brand-primary);
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.recent-applications__reset:hover {
+  background: var(--brand-hover);
+}
+
+/* =========================================
+   RESPONSIVE TOOLBAR
+========================================= */
+
+@media (max-width: 850px) {
+  .recent-applications__toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .recent-applications__search {
+    max-width: none;
+    width: 100%;
+  }
+
+  .recent-applications__filters {
+    width: 100%;
+  }
+}
+
+@media (max-width: 550px) {
+  .recent-applications__filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .recent-applications__filter {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .recent-applications__filter select {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .recent-applications__clear {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recent-applications__search,
+  .recent-applications__filter,
+  .recent-applications__clear,
+  .recent-applications__reset {
+    transition: none;
+  }
+}
+
+/* =========================================
+   CUSTOM FILTER AND SORT DROPDOWNS
+========================================= */
+
+.filter-dropdown {
+  position: relative;
+  min-width: 142px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.filter-dropdown__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.filter-dropdown__trigger:hover,
+.filter-dropdown__trigger[aria-expanded="true"] {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(241, 91, 49, 0.08);
+}
+
+.filter-dropdown__trigger:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+.filter-dropdown__trigger > span {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.filter-dropdown__chevron {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: transform 0.25s ease;
+}
+
+.filter-dropdown__chevron--open {
+  transform: rotate(180deg);
+}
+
+/* Dropdown menu */
+
+.filter-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+
+  width: 100%;
+  min-width: 160px;
+  padding: 7px;
+
+  background: var(--surface-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+
+  box-shadow: var(--shadow-lg, 0 12px 35px rgba(0, 0, 0, 0.2));
+
+  z-index: 100;
+
+  transform-origin: top right;
+  animation: filter-dropdown-enter 0.2s ease-out;
+}
+
+@keyframes filter-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Options */
+
+.filter-dropdown__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    padding 0.18s ease;
+}
+
+.filter-dropdown__option:hover {
+  padding-left: 13px;
+  background: var(--surface-tertiary);
+  color: var(--text-primary);
+}
+
+.filter-dropdown__option--active {
+  background: rgba(241, 91, 49, 0.09);
+  color: var(--brand-primary);
+}
+
+.filter-dropdown__option--active:hover {
+  background: rgba(241, 91, 49, 0.14);
+  color: var(--brand-primary);
+}
+
+.filter-dropdown__option:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: -2px;
+}
+
+/* Responsive */
+
+@media (max-width: 550px) {
+  .filter-dropdown {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .filter-dropdown__menu {
+    min-width: 0;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-dropdown__trigger,
+  .filter-dropdown__chevron,
+  .filter-dropdown__option {
+    transition: none;
+  }
+
+  .filter-dropdown__menu {
+    animation: none;
+  }
+}
+
+/* Pagination */
+.recent-applications__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 0 8px;
+  border-top: 1px solid var(--border-primary);
+  margin-top: 12px;
+}
+
+.recent-applications__pagination span {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.recent-applications__pagination button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.recent-applications__pagination button:hover:not(:disabled) {
+  background: var(--surface-secondary);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.recent-applications__pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.recent-applications__pagination button:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .recent-applications__pagination {
+    gap: 12px;
+  }
+
+  .recent-applications__pagination button {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* =========================================
+   FIX 1 - MOBILE STATUS DROPDOWN
+========================================= */
+
+@media (max-width: 650px) {
+  .status-dropdown {
+    position: relative;
+
+    width: 100%;
+    max-width: none;
+
+    min-width: 0;
+    flex: 1 1 140px;
+  }
+
+  .status-dropdown__trigger {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Open dropdown BELOW the trigger on mobile */
+
+  .status-dropdown__menu {
+    position: absolute;
+
+    top: calc(100% + 8px);
+    left: 0;
+    right: auto;
+
+    width: 100%;
+    min-width: 0;
+
+    transform: none;
+    transform-origin: top left;
+
+    animation: none;
+
+    z-index: 100;
+  }
+}
+/* =========================================
+   FIX 2 - MOBILE APPLICATION ACTIONS
+========================================= */
+
+@media (max-width: 650px) {
+  .recent-application-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .recent-application-card__main,
+  .recent-application-card__details {
+    min-width: 0;
+  }
+
+  .recent-application-card__actions {
+    display: flex;
+
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 10px;
+  }
+
+  .recent-application-card__actions a {
+    flex-shrink: 0;
+  }
+}
+/* =========================================
+   JOBTRACK - MOBILE APPLICATION ACTION FIX
+========================================= */
+
+@media (max-width: 650px) {
+  .recent-application-card__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Status selector uses remaining row space */
+
+  .recent-application-card__actions .status-dropdown {
+    flex: 1 1 140px;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+
+  /* Interview button maintains its natural width */
+
+  .recent-application-card__actions .interview-actions {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  /* External link remains accessible */
+
+  .recent-application-card__actions > a {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Status menu opens below the button */
+
+  .recent-application-card__actions .status-dropdown__menu {
+    top: calc(100% + 8px);
+    left: 0;
+    right: auto;
+
+    width: 100%;
+    min-width: 0;
+
+    transform: none;
+    animation: none;
+  }
+}
+
+/* =========================================
+   KEEP OPEN DROPDOWNS ABOVE NEIGHBORING CARDS
+========================================= */
+
+.recent-application-card:has(.status-dropdown__menu, .interview-actions--open) {
+  position: relative;
+  z-index: 20;
+}

@@ -1,0 +1,388 @@
+/* =========================================
+   JOBTRACK — SIDEBAR
+========================================= */
+
+.dashboard-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 260px;
+  height: 100vh;
+  padding: 24px 18px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background:
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(249, 92, 48, 0.18),
+      transparent 35%
+    ),
+    linear-gradient(160deg, #1c2230 0%, #171b27 100%);
+
+  color: #f8fafc;
+
+  transition: transform 0.3s ease;
+}
+
+/* =========================================
+   BRAND
+========================================= */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 54px;
+  margin-bottom: 38px;
+}
+
+.sidebar-brand__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+
+  border-radius: 11px;
+
+  background: linear-gradient(135deg, #ff9a5a, #f45127);
+  color: white;
+}
+
+.sidebar-brand__name {
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   MOBILE CLOSE BUTTON
+========================================= */
+
+.sidebar-mobile-close {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #353b4b;
+  color: #e2e8f0;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.sidebar-mobile-close:hover {
+  background: #4b5263;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.sidebar-navigation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.sidebar-navigation__items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+
+  width: 100%;
+  min-height: 52px;
+  padding: 0 17px;
+
+  border: 0;
+  border-radius: 12px;
+
+  background: transparent;
+  color: #d0d5df;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sidebar-nav-item:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.sidebar-nav-item--active {
+  background: linear-gradient(110deg, #f15b31, #f68a61);
+  color: white;
+
+  box-shadow: 0 5px 18px rgba(241, 91, 49, 0.22);
+}
+
+.sidebar-nav-item--active:hover {
+  background: linear-gradient(110deg, #f15b31, #f68a61);
+  color: white;
+}
+
+.sidebar-nav-item--disabled {
+  opacity: 0.9;
+  cursor: not-allowed;
+}
+
+.sidebar-nav-item svg {
+  flex-shrink: 0;
+}
+
+.sidebar-nav-item__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-navigation__bottom {
+  margin-top: auto;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   MOTIVATION CARD
+========================================= */
+
+.sidebar-motivation {
+  margin-top: 26px;
+  padding: 20px 17px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 17px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.025)
+  );
+}
+
+.sidebar-motivation__rocket {
+  display: flex;
+  justify-content: center;
+
+  margin-bottom: 15px;
+
+  color: #ff8655;
+}
+
+.sidebar-motivation__content h3 {
+  margin: 0 0 8px;
+
+  color: #fff;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sidebar-motivation__content p {
+  margin: 0;
+
+  color: #c4c9d4;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.sidebar-motivation__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  width: 100%;
+  margin-top: 17px;
+  padding: 11px 10px;
+
+  border: 0;
+  border-radius: 25px;
+
+  background: linear-gradient(110deg, #ffb65f, #ff8261);
+  color: #202331;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: not-allowed;
+}
+
+/* =========================================
+   MOBILE OVERLAY
+========================================= */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* =========================================
+   JOBTRACK - FINAL RESPONSIVE SIDEBAR
+========================================= */
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media (min-width: 1025px) {
+  .dashboard-sidebar {
+    width: 260px;
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .sidebar-mobile-close {
+    display: none;
+  }
+
+  .sidebar-overlay {
+    display: none;
+  }
+}
+
+/* =========================================
+   TABLET AND MOBILE
+   CHANGE: Sidebar becomes off-canvas
+========================================= */
+
+@media (max-width: 1024px) {
+  .dashboard-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    z-index: 100;
+
+    width: 260px;
+    max-width: 85vw;
+
+    height: 100vh;
+    height: 100dvh;
+
+    transform: translateX(-100%);
+    visibility: hidden;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    transition:
+      transform 0.3s ease,
+      visibility 0.3s ease;
+  }
+
+  /* Open sidebar when hamburger is clicked */
+
+  .dashboard-sidebar--mobile-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  /* Show close button */
+
+  .sidebar-mobile-close {
+    display: flex;
+  }
+
+  /* Background overlay */
+
+  .sidebar-overlay {
+    display: block;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 99;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+
+    background: rgba(12, 16, 26, 0.55);
+
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .dashboard-sidebar {
+    width: 260px;
+    max-width: 85vw;
+
+    padding: 20px 15px;
+  }
+
+  .sidebar-brand {
+    margin-bottom: 28px;
+  }
+
+  .sidebar-navigation__items {
+    gap: 6px;
+  }
+
+  .sidebar-nav-item {
+    min-height: 48px;
+    padding: 0 14px;
+  }
+
+  .sidebar-motivation {
+    padding: 16px 14px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-sidebar,
+  .dashboard-sidebar *,
+  .sidebar-overlay {
+    transition: none !important;
+    animation: none !important;
+  }
+}

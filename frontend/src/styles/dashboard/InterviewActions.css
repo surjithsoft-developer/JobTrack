@@ -1,0 +1,245 @@
+/* =========================================
+   JOBTRACK - INTERVIEW ACTIONS
+========================================= */
+
+.interview-actions {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  z-index: 1;
+}
+
+/* Keep the open dropdown above nearby content */
+
+.interview-actions.interview-actions--open {
+  z-index: 1000;
+}
+
+/* =========================================
+   TRIGGER BUTTON
+========================================= */
+
+.interview-actions__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 12px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+
+  background: var(--surface-primary);
+  color: var(--text-primary);
+
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.interview-actions__trigger:hover:not(:disabled) {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: var(--surface-secondary);
+}
+
+.interview-actions__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.interview-actions__trigger svg {
+  flex-shrink: 0;
+}
+
+.interview-actions__chevron--open {
+  transform: rotate(180deg);
+}
+
+.interview-actions__trigger svg:last-child {
+  transition: transform 180ms ease;
+}
+
+/* =========================================
+   DROPDOWN MENU
+========================================= */
+
+.interview-actions__menu {
+  position: absolute;
+
+  top: calc(100% + 8px);
+  right: 0;
+
+  z-index: 1001;
+
+  width: 235px;
+  max-width: calc(100vw - 32px);
+
+  padding: 6px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+
+  background: var(--surface-primary);
+  box-shadow: var(--shadow-lg);
+
+  animation: interview-menu-enter 160ms ease;
+}
+
+/* =========================================
+   MENU OPTIONS
+========================================= */
+
+.interview-actions__menu button {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 11px 10px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--text-primary);
+
+  text-align: left;
+  cursor: pointer;
+
+  transition: background 150ms ease;
+}
+
+.interview-actions__menu button:hover {
+  background: var(--surface-secondary);
+}
+
+.interview-actions__menu button > svg {
+  flex-shrink: 0;
+  color: var(--brand-primary);
+}
+
+.interview-actions__menu button span {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+  min-width: 0;
+}
+
+.interview-actions__menu button strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.interview-actions__menu button small {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* =========================================
+   MENU ANIMATION
+========================================= */
+
+@keyframes interview-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   CHANGE: Keep actions inside application card
+========================================= */
+
+@media (max-width: 650px) {
+  .interview-actions {
+    flex: 0 1 auto;
+    max-width: 100%;
+  }
+
+  .interview-actions__trigger {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+
+    font-size: 11px;
+  }
+
+  /* Align dropdown to the trigger's right edge */
+
+  .interview-actions__menu {
+    top: calc(100% + 8px);
+    right: 0;
+    left: auto;
+
+    width: 220px;
+    max-width: min(220px, calc(100vw - 32px));
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .interview-actions__trigger {
+    gap: 5px;
+    padding: 9px 8px;
+    font-size: 10px;
+  }
+
+  .interview-actions__menu {
+    width: 205px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .interview-actions__menu button {
+    padding: 10px 8px;
+  }
+
+  .interview-actions__menu button strong {
+    font-size: 11px;
+  }
+
+  .interview-actions__menu button small {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.interview-actions__trigger:focus-visible,
+.interview-actions__menu button:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interview-actions *,
+  .interview-actions__menu {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,1139 @@
+.schedule-interview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(12, 16, 26, 0.58);
+  backdrop-filter: blur(7px);
+  animation: schedule-overlay-enter 180ms ease;
+}
+
+.schedule-interview-modal {
+  width: 100%;
+  max-width: 620px;
+  max-height: min(90vh, 800px);
+  overflow-y: auto;
+  border: 1px solid var(--border-primary);
+  border-radius: 20px;
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+  animation: schedule-modal-enter 220ms ease;
+}
+
+.schedule-interview-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 25px 26px 20px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.schedule-interview-modal__icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 14px;
+  border-radius: 13px;
+  background: rgba(241, 91, 49, 0.11);
+  color: var(--brand-primary);
+}
+
+.schedule-interview-modal__header h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.schedule-interview-modal__header p {
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.schedule-interview-modal__header p strong {
+  color: var(--text-primary);
+}
+
+.schedule-interview-modal__close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.schedule-interview-modal__close:hover:not(:disabled) {
+  background: var(--surface-tertiary);
+  color: var(--text-primary);
+}
+
+.schedule-interview-modal__body {
+  padding: 24px 26px;
+}
+
+.schedule-interview-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px 16px;
+}
+
+.schedule-interview-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.schedule-interview-form__field--full {
+  grid-column: 1 / -1;
+}
+
+.schedule-interview-form__field label {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.schedule-interview-form__field input,
+.schedule-interview-form__field select,
+.schedule-interview-form__field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  outline: none;
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.schedule-interview-form__field input,
+.schedule-interview-form__field select {
+  min-height: 42px;
+}
+
+.schedule-interview-form__field textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+.schedule-interview-form__field input::placeholder,
+.schedule-interview-form__field textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.schedule-interview-form__field input:focus,
+.schedule-interview-form__field select:focus,
+.schedule-interview-form__field textarea:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(241, 91, 49, 0.12);
+}
+
+.schedule-interview-form__field input:disabled,
+.schedule-interview-form__field select:disabled,
+.schedule-interview-form__field textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.schedule-interview-modal__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 19px;
+  padding: 12px;
+  border: 1px solid rgba(220, 70, 70, 0.2);
+  border-radius: 10px;
+  background: rgba(220, 70, 70, 0.08);
+  color: #d94b4b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.schedule-interview-modal__error svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.schedule-interview-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 17px 26px 22px;
+  border-top: 1px solid var(--border-primary);
+}
+
+.schedule-interview-modal__footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.schedule-interview-modal__footer button:disabled,
+.schedule-interview-modal__close:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.schedule-interview-modal__cancel {
+  border: 1px solid var(--border-primary);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+}
+
+.schedule-interview-modal__cancel:hover:not(:disabled) {
+  background: var(--surface-tertiary);
+}
+
+.schedule-interview-modal__submit {
+  border: 1px solid var(--brand-primary);
+  background: var(--brand-primary);
+  color: #fff;
+}
+
+.schedule-interview-modal__submit:hover:not(:disabled) {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+  transform: translateY(-1px);
+}
+
+@keyframes schedule-overlay-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes schedule-modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .schedule-interview-overlay {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .schedule-interview-modal {
+    max-height: 94vh;
+    border-radius: 16px;
+  }
+
+  .schedule-interview-modal__header,
+  .schedule-interview-modal__body {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .schedule-interview-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-interview-form__field--full {
+    grid-column: auto;
+  }
+
+  .schedule-interview-modal__footer {
+    padding: 15px 18px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schedule-interview-overlay,
+  .schedule-interview-modal {
+    animation: none;
+  }
+
+  .schedule-interview-modal * {
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   JOBTRACK - SCHEDULE INTERVIEW MODAL FIX
+========================================= */
+
+/* FIX 1: Cover the visible viewport */
+
+.schedule-interview-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 10000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  padding: 16px;
+  overflow: hidden;
+}
+
+/* FIX 2: Keep the modal inside the viewport */
+
+.schedule-interview-modal {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 620px;
+
+  height: min(800px, calc(100dvh - 32px));
+  max-height: calc(100dvh - 32px);
+
+  min-height: 0;
+  margin: 0;
+
+  overflow: hidden;
+}
+
+/* FIX 3: Make the form flexible */
+
+.schedule-interview-modal form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* FIX 4: Scroll the form fields only */
+
+.schedule-interview-modal__body {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-muted) transparent;
+}
+
+/* FIX 5: Keep header and footer visible */
+
+.schedule-interview-modal__header,
+.schedule-interview-modal__footer {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .schedule-interview-overlay {
+    padding: 10px;
+  }
+
+  .schedule-interview-modal {
+    height: calc(100dvh - 20px);
+    max-height: calc(100dvh - 20px);
+
+    border-radius: 16px;
+  }
+
+  .schedule-interview-modal__header {
+    padding: 16px;
+  }
+
+  .schedule-interview-modal__body {
+    padding: 16px;
+  }
+
+  .schedule-interview-modal__footer {
+    padding: 12px 16px;
+  }
+
+  .schedule-interview-form__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schedule-interview-form__field--full {
+    grid-column: auto;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .schedule-interview-modal__header h2 {
+    font-size: 18px;
+  }
+
+  .schedule-interview-modal__footer {
+    flex-direction: column-reverse;
+  }
+
+  .schedule-interview-modal__footer button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   JOBTRACK - CUSTOM INTERVIEW TYPE DROPDOWN
+========================================= */
+
+.interview-type-dropdown {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   DROPDOWN TRIGGER
+========================================= */
+
+.interview-type-dropdown__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 44px;
+
+  gap: 10px;
+  padding: 11px 13px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.interview-type-dropdown__trigger:hover {
+  border-color: var(--brand-primary);
+}
+
+.interview-type-dropdown__trigger[aria-expanded="true"] {
+  border-color: var(--brand-primary);
+
+  box-shadow: 0 0 0 3px rgba(241, 91, 49, 0.1);
+}
+
+.interview-type-dropdown__trigger:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+.interview-type-dropdown__trigger svg {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+
+  transition: transform 0.2s ease;
+}
+
+.interview-type-dropdown__chevron--open {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   DROPDOWN MENU
+========================================= */
+
+.interview-type-dropdown__menu {
+  position: absolute;
+
+  top: calc(100% + 7px);
+  left: 0;
+  right: 0;
+
+  z-index: 100;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 6px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+
+  background: var(--surface-primary);
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+
+  animation: interview-type-menu-enter 0.18s ease-out;
+}
+
+/* =========================================
+   DROPDOWN OPTIONS
+========================================= */
+
+.interview-type-dropdown__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  width: 100%;
+  min-height: 39px;
+
+  padding: 10px 12px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.interview-type-dropdown__option:hover,
+.interview-type-dropdown__option:focus-visible {
+  background: var(--surface-tertiary);
+  color: var(--text-primary);
+}
+
+/* =========================================
+   SELECTED OPTION
+========================================= */
+
+.interview-type-dropdown__option--selected {
+  background: rgba(241, 91, 49, 0.09);
+  color: var(--brand-primary);
+}
+
+.interview-type-dropdown__option--selected:hover,
+.interview-type-dropdown__option--selected:focus-visible {
+  background: rgba(241, 91, 49, 0.15);
+  color: var(--brand-primary);
+}
+
+.interview-type-dropdown__option--selected svg {
+  flex-shrink: 0;
+  color: var(--brand-primary);
+}
+
+/* =========================================
+   DROPDOWN ANIMATION
+========================================= */
+
+@keyframes interview-type-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .interview-type-dropdown__trigger {
+    min-height: 44px;
+    padding: 11px 12px;
+  }
+
+  .interview-type-dropdown__menu {
+    max-height: 230px;
+    overflow-y: auto;
+  }
+
+  .interview-type-dropdown__option {
+    min-height: 42px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .interview-type-dropdown__trigger,
+  .interview-type-dropdown__trigger svg,
+  .interview-type-dropdown__option {
+    transition: none !important;
+  }
+
+  .interview-type-dropdown__menu {
+    animation: none !important;
+  }
+}
+/* =========================================
+   JOBTRACK - CUSTOM DATE TIME PICKER
+========================================= */
+
+.jt-datetime {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* TRIGGER */
+
+.jt-datetime__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jt-datetime__trigger:hover,
+.jt-datetime__trigger[aria-expanded="true"] {
+  border-color: var(--brand-primary);
+}
+
+.jt-datetime__trigger svg {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+/* CALENDAR PANEL */
+
+/*
+ * Keep the calendar in normal document flow.
+ * This prevents it from being clipped by the
+ * scrollable modal body.
+ */
+
+.jt-datetime__panel {
+  position: relative;
+  z-index: 10;
+
+  width: 100%;
+  min-width: 0;
+
+  margin-top: 8px;
+  padding: 14px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 13px;
+
+  background: var(--surface-primary);
+  box-shadow: var(--shadow-lg);
+
+  animation: jt-datetime-enter 0.2s ease;
+}
+
+/* MONTH NAVIGATION */
+
+.jt-datetime__month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 14px;
+}
+
+.jt-datetime__month strong {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.jt-datetime__month button {
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+
+  cursor: pointer;
+}
+
+.jt-datetime__month button:hover {
+  background: var(--surface-tertiary);
+  color: var(--brand-primary);
+}
+
+/* CALENDAR GRID */
+
+.jt-datetime__calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+
+  gap: 4px;
+}
+
+.jt-datetime__weekday {
+  padding: 7px 0;
+
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* DATE BUTTONS */
+
+.jt-datetime__day {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  aspect-ratio: 1;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--text-primary);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.jt-datetime__day:hover:not(:disabled) {
+  background: var(--surface-tertiary);
+  color: var(--brand-primary);
+}
+
+.jt-datetime__day--selected {
+  background: var(--brand-primary);
+  color: white;
+}
+
+.jt-datetime__day--selected:hover:not(:disabled) {
+  background: var(--brand-hover);
+  color: white;
+}
+
+.jt-datetime__day:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* TIME */
+
+.jt-datetime__time {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  margin-top: 15px;
+  padding-top: 14px;
+
+  border-top: 1px solid var(--border-primary);
+}
+
+.jt-datetime__time label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.jt-datetime__time label svg {
+  color: var(--brand-primary);
+}
+
+.jt-datetime__time input {
+  width: 100%;
+  min-height: 42px;
+
+  padding: 9px 12px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 9px;
+
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+
+  font: inherit;
+  font-size: 13px;
+}
+
+.jt-datetime__time input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+}
+
+/* HELPER TEXT */
+
+.jt-datetime__hint {
+  margin: 11px 0 0;
+
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ANIMATION */
+
+@keyframes jt-datetime-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .jt-datetime__panel {
+    padding: 10px;
+  }
+
+  .jt-datetime__calendar {
+    gap: 2px;
+  }
+
+  .jt-datetime__day {
+    min-height: 32px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+.jt-datetime__day:focus-visible,
+.jt-datetime__month button:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jt-datetime__panel {
+    animation: none;
+  }
+
+  .jt-datetime__day {
+    transition: none;
+  }
+}
+/* =========================================
+   JOBTRACK - CUSTOM TIME PICKER
+========================================= */
+
+/* TIME SECTION */
+
+.jt-datetime__time {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin-top: 16px;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--border-primary);
+}
+
+/* TIME HEADING */
+
+.jt-datetime__time-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--text-primary);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.jt-datetime__time-heading svg {
+  color: var(--brand-primary);
+}
+
+/* SELECTED TIME DISPLAY */
+
+.jt-datetime__time-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 46px;
+  padding: 10px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+
+  font-family: "DM Mono", monospace;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+/* HOURS AND MINUTES GRID */
+
+.jt-datetime__time-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* TIME COLUMN */
+
+.jt-datetime__time-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+/* COLUMN LABEL */
+
+.jt-datetime__time-label {
+  color: var(--text-muted);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+/* SCROLLABLE OPTIONS */
+
+.jt-datetime__time-options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  max-height: 170px;
+
+  padding: 5px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+
+  background: var(--surface-secondary);
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-muted) transparent;
+}
+
+/* INDIVIDUAL TIME OPTION */
+
+.jt-datetime__time-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 100%;
+  min-height: 35px;
+
+  padding: 7px 10px;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* HOVER */
+
+.jt-datetime__time-option:hover:not(:disabled) {
+  background: var(--surface-tertiary);
+  color: var(--brand-primary);
+}
+
+/* SELECTED HOUR OR MINUTE */
+
+.jt-datetime__time-option--selected {
+  background: var(--brand-primary);
+  color: white;
+}
+
+.jt-datetime__time-option--selected:hover:not(:disabled) {
+  background: var(--brand-hover);
+  color: white;
+}
+
+/* DISABLED MINUTES */
+
+.jt-datetime__time-option:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* KEYBOARD FOCUS */
+
+.jt-datetime__time-option:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .jt-datetime__time-grid {
+    gap: 8px;
+  }
+
+  .jt-datetime__time-options {
+    max-height: 150px;
+  }
+
+  .jt-datetime__time-option {
+    min-height: 38px;
+  }
+
+  .jt-datetime__time-display {
+    font-size: 18px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .jt-datetime__time-option {
+    transition: none !important;
+  }
+}
+
+.jt-datetime__empty {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.jt-datetime__done {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 12px;
+  border: 1px solid var(--brand-primary);
+  border-radius: 9px;
+  background: var(--brand-primary);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.jt-datetime__done:hover {
+  background: var(--brand-hover);
+}
+
+.jt-datetime__done:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}

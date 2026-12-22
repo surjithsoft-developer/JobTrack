@@ -1,0 +1,155 @@
+/* =========================================
+   JOBTRACK - DASHBOARD LAYOUT
+========================================= */
+
+/* MAIN LAYOUT */
+
+.dashboard-layout {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--app-bg);
+  color: var(--text-primary);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* MAIN CONTENT - DESKTOP */
+
+.dashboard-layout__main {
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 260px);
+  margin-left: 260px;
+  min-width: 0;
+  min-height: 100vh;
+  transition:
+    margin-left 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/* CONTENT WRAPPER */
+
+.dashboard-layout__content {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 28px 32px;
+}
+
+/* PAGE CONTAINER */
+
+.dashboard-layout__page {
+  width: 100%;
+  min-width: 0;
+  animation: jt-page-enter 0.55s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+/* PAGE ANIMATION */
+
+@keyframes jt-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* VIEWPORT REVEAL */
+
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal].jt-revealed {
+  animation: jt-element-reveal 0.75s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes jt-element-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* STAGGERED CARD ANIMATION */
+
+/* IMPORTANT: Cards remain visible by default.
+   Animation only starts when the observer reveals the parent. */
+
+[data-reveal-stagger] > * {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal-stagger].jt-revealed > * {
+  animation: jt-stagger-enter 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--jt-index, 0) * 130ms);
+}
+
+@keyframes jt-stagger-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .dashboard-layout__main {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .dashboard-layout__content {
+    padding: 24px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .dashboard-layout__content {
+    padding: 20px 16px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .dashboard-layout__content {
+    padding: 16px 12px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-layout__page,
+  [data-reveal].jt-revealed,
+  [data-reveal-stagger].jt-revealed > * {
+    animation: none !important;
+  }
+
+  [data-reveal-stagger] > * {
+    opacity: 1;
+    transform: none;
+  }
+}
