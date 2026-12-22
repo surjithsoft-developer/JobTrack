@@ -10,19 +10,29 @@ const api = axios.create({
 
 let csrfPromise = null;
 
+const getCsrfToken = async () => {
+  if (!csrfPromise) {
+    csrfPromise = api
+      .get("/auth/csrf")
+      .then((response) => response.data.token)
+      .finally(() => {
+        csrfPromise = null;
+      });
+  }
+
+  return csrfPromise;
+};
+
 api.interceptors.request.use(async (config) => {
   const method = config.method?.toLowerCase();
 
   const requiresCsrf = ["post", "put", "patch", "delete"].includes(method);
 
   if (requiresCsrf && !config.url?.includes("/auth/csrf")) {
-    if (!csrfPromise) {
-      csrfPromise = api.get("/auth/csrf").finally(() => {
-        csrfPromise = null;
-      });
-    }
+    const token = await getCsrfToken();
 
-    await csrfPromise;
+    config.headers = config.headers || {};
+    config.headers["X-XSRF-TOKEN"] = token;
   }
 
   return config;
