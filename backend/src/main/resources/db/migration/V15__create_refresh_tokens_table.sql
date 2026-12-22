@@ -1,0 +1,2 @@
+-- V15 already exists in the database.
+-- This migration is intentionally empty during recovery.
