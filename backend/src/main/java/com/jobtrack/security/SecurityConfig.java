@@ -1,7 +1,9 @@
+
 package com.jobtrack.security;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -13,6 +15,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -23,94 +26,125 @@ import jakarta.servlet.http.HttpServletResponse;
 @Configuration
 public class SecurityConfig {
 
-	private final JwtAuthenticationFilter jwtAuthenticationFilter;
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-	public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
-		this.jwtAuthenticationFilter = jwtAuthenticationFilter;
-	}
+    @Value("${FRONTEND_URL:https://jobtrack-frontend-one.vercel.app}")
+    private String frontendUrl;
 
-	@Bean
-	public PasswordEncoder passwordEncoder() {
-		return new BCryptPasswordEncoder();
-	}
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+    }
 
-	@Bean
-	public CorsConfigurationSource corsConfigurationSource() {
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 
-		CorsConfiguration configuration = new CorsConfiguration();
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
 
-		configuration
-				.setAllowedOrigins(List.of("http://localhost:5173", "http://localhost:5174", "http://localhost:5176"));
+        CorsConfiguration configuration = new CorsConfiguration();
 
-		configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        configuration.setAllowedOrigins(List.of(
+                "http://localhost:5173",
+                "http://localhost:5174",
+                "http://localhost:5176",
+                "https://jobtrack-frontend-one.vercel.app",
+                "https://jobtrack-frontend-8n1sbyxs8-surjithsoftdev-8884.vercel.app",
+                frontendUrl.trim().replaceAll("/+$", "")
+        ));
 
-		configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-XSRF-TOKEN"));
+        configuration.setAllowedMethods(List.of(
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE",
+                "OPTIONS"
+        ));
 
-		configuration.setAllowCredentials(true);
+        configuration.setAllowedHeaders(List.of(
+                "Authorization",
+                "Content-Type",
+                "X-XSRF-TOKEN"
+        ));
 
-		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        configuration.setAllowCredentials(true);
 
-		source.registerCorsConfiguration("/**", configuration);
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
 
-		return source;
-	}
+        source.registerCorsConfiguration("/**", configuration);
 
-	@Bean
-	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        return source;
+    }
 
-		http.cors(cors -> {
-		}).csrf(csrf -> csrf.spa())
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+            throws Exception {
 
-				.authorizeHttpRequests(auth -> auth
+        CookieCsrfTokenRepository csrfRepository =
+                CookieCsrfTokenRepository.withHttpOnlyFalse();
 
-						.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+        csrfRepository.setCookieCustomizer(
+                cookie -> cookie.sameSite("None").secure(true)
+        );
 
-						.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+        http.cors(cors -> {})
+                .csrf(csrf ->
+                        csrf.csrfTokenRepository(csrfRepository)
+                )
+                .authorizeHttpRequests(auth -> auth
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers(
+                                "/api/v1/auth/register",
+                                "/api/v1/auth/login",
+                                "/api/v1/auth/refresh",
+                                "/api/v1/auth/forgot-password",
+                                "/api/v1/auth/reset-password",
+                                "/api/v1/auth/csrf",
+                                "/api/v1/auth/logout"
+                        ).permitAll()
+                        .anyRequest().authenticated()
+                )
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint((request, response, ex) -> {
+                            response.setStatus(
+                                    HttpServletResponse.SC_UNAUTHORIZED
+                            );
+                            response.setContentType("application/json");
+                            response.getWriter().write(
+                                    "{\"status\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required\"}"
+                            );
+                        })
+                        .accessDeniedHandler((request, response, ex) -> {
+                            response.setStatus(
+                                    HttpServletResponse.SC_FORBIDDEN
+                            );
+                            response.setContentType("application/json");
+                            response.getWriter().write(
+                                    "{\"status\":403,\"error\":\"Forbidden\",\"message\":\"Access denied\"}"
+                            );
+                        })
+                )
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS
+                        )
+                )
+                .addFilterBefore(
+                        jwtAuthenticationFilter,
+                        UsernamePasswordAuthenticationFilter.class
+                );
 
-						// Public authentication endpoints
-						.requestMatchers("/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/auth/refresh",
-								"/api/v1/auth/forgot-password", "/api/v1/auth/reset-password", "/api/v1/auth/csrf",
-								"/api/v1/auth/logout")
-						.permitAll()
+        return http.build();
+    }
 
-						// Authenticated authentication endpoints
-						.requestMatchers("/api/v1/auth/logout-all", "/api/v1/auth/change-password").authenticated()
-
-						// All remaining endpoints require authentication
-						.anyRequest().authenticated())
-
-				.exceptionHandling(exception -> exception
-
-						.authenticationEntryPoint((request, response, authException) -> {
-
-							response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-							response.setContentType("application/json");
-							response.setCharacterEncoding("UTF-8");
-
-							response.getWriter().write("{\"status\":401,\"error\":\"Unauthorized\","
-									+ "\"message\":\"Authentication required\"}");
-						})
-
-						.accessDeniedHandler((request, response, accessDeniedException) -> {
-
-							response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-							response.setContentType("application/json");
-							response.setCharacterEncoding("UTF-8");
-
-							response.getWriter().write("{\"status\":403,\"error\":\"Forbidden\","
-									+ "\"message\":\"You do not have permission to access this resource\"}");
-						}))
-
-				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-
-				.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
-
-		return http.build();
-	}
-
-	@Bean
-	public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
-
-		return configuration.getAuthenticationManager();
-	}
+    @Bean
+    public AuthenticationManager authenticationManager(
+            AuthenticationConfiguration configuration
+    ) throws Exception {
+        return configuration.getAuthenticationManager();
+    }
 }
