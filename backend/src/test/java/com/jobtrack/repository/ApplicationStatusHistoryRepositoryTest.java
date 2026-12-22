@@ -3,12 +3,16 @@ package com.jobtrack.repository;
 
 import com.jobtrack.entity.*;
 
+import jakarta.persistence.EntityManager;
+
 import org.junit.jupiter.api.Test;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -31,6 +35,12 @@ class ApplicationStatusHistoryRepositoryTest {
 
     @Autowired
     CompanyRepository companyRepository;
+
+    @Autowired
+    JdbcTemplate jdbcTemplate;
+
+    @Autowired
+    EntityManager entityManager;
 
     @Test
     void findByApplicationIdOrderByChangedAtDesc_ShouldReturnNewestFirst() {
@@ -58,7 +68,6 @@ class ApplicationStatusHistoryRepositoryTest {
         oldHistory.setOldStatus("APPLIED");
         oldHistory.setNewStatus("INTERVIEW");
         oldHistory.setChangedByUser(user);
-        oldHistory.setChangedAt(now.minusMinutes(1));
 
         historyRepository.saveAndFlush(oldHistory);
 
@@ -67,9 +76,25 @@ class ApplicationStatusHistoryRepositoryTest {
         newHistory.setOldStatus("INTERVIEW");
         newHistory.setNewStatus("OFFER");
         newHistory.setChangedByUser(user);
-        newHistory.setChangedAt(now);
 
         historyRepository.saveAndFlush(newHistory);
+
+        // @CreationTimestamp generates changedAt during insertion.
+        // Set deterministic timestamps directly in the database for this test.
+        jdbcTemplate.update(
+                "UPDATE application_status_history SET changed_at = ? WHERE id = ?",
+                Timestamp.valueOf(now.minusMinutes(1)),
+                oldHistory.getId()
+        );
+
+        jdbcTemplate.update(
+                "UPDATE application_status_history SET changed_at = ? WHERE id = ?",
+                Timestamp.valueOf(now),
+                newHistory.getId()
+        );
+
+        // Clear cached entities so the repository reads the updated timestamps.
+        entityManager.clear();
 
         var results = historyRepository
                 .findByApplicationIdOrderByChangedAtDesc(app.getId());

@@ -33,266 +33,336 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 @Import(SecurityConfig.class)
 class AuthControllerTest {
 
-	@Autowired
-	private MockMvc mockMvc;
+    @Autowired
+    private MockMvc mockMvc;
 
-	@MockitoBean
-	private AuthService authService;
+    @MockitoBean
+    private AuthService authService;
 
-	@MockitoBean
-	private UserService userService;
+    @MockitoBean
+    private UserService userService;
 
-	@MockitoBean
-	private PasswordResetService passwordResetService;
+    @MockitoBean
+    private PasswordResetService passwordResetService;
 
-	@MockitoBean
-	private ForgotPasswordRateLimiter forgotPasswordRateLimiter;
+    @MockitoBean
+    private ForgotPasswordRateLimiter forgotPasswordRateLimiter;
 
-	@MockitoBean
-	private JwtService jwtService;
+    @MockitoBean
+    private JwtService jwtService;
 
-	@MockitoBean
-	private CustomUserDetailsService userDetailsService;
+    @MockitoBean
+    private CustomUserDetailsService userDetailsService;
 
-	@Test
-	void register_ShouldReturnCreated() throws Exception {
+    @Test
+    void register_ShouldReturnCreated() throws Exception {
 
-		UserResponseDto response = new UserResponseDto();
-		response.setId(1L);
-		response.setFullName("Surjith");
-		response.setEmail("surjith@example.com");
-		response.setRole("USER");
-		response.setActive(true);
+        UserResponseDto response = new UserResponseDto();
+        response.setId(1L);
+        response.setFullName("Surjith");
+        response.setEmail("surjith@example.com");
+        response.setRole("USER");
+        response.setActive(true);
 
-		when(userService.registerUser(any())).thenReturn(response);
+        when(userService.registerUser(any())).thenReturn(response);
 
-		mockMvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).content("""
-				{
-				    "fullName": "Surjith",
-				    "email": "surjith@example.com",
-				    "password": "Password@123"
-				}
-				""").with(csrf())).andExpect(status().isCreated()).andExpect(jsonPath("$.id").value(1))
-				.andExpect(jsonPath("$.fullName").value("Surjith"))
-				.andExpect(jsonPath("$.email").value("surjith@example.com"));
+        mockMvc.perform(post("/api/v1/auth/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "fullName": "Surjith",
+                            "email": "surjith@example.com",
+                            "password": "Password@123"
+                        }
+                        """)
+                .with(csrf()))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.fullName").value("Surjith"))
+                .andExpect(jsonPath("$.email").value("surjith@example.com"));
 
-		verify(userService).registerUser(any());
-	}
+        verify(userService).registerUser(any());
+    }
 
-	@Test
-	void register_ShouldReturnBadRequestForInvalidRequest() throws Exception {
+    @Test
+    void register_ShouldReturnBadRequestForInvalidRequest() throws Exception {
 
-		mockMvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).content("""
-				{
-				    "fullName": "",
-				    "email": "invalid-email",
-				    "password": "123"
-				}
-				""").with(csrf())).andExpect(status().isBadRequest());
+        mockMvc.perform(post("/api/v1/auth/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "fullName": "",
+                            "email": "invalid-email",
+                            "password": "123"
+                        }
+                        """)
+                .with(csrf()))
+                .andExpect(status().isBadRequest());
 
-		verifyNoInteractions(userService);
-	}
+        verifyNoInteractions(userService);
+    }
 
-	@Test
-	void login_ShouldReturnAccessTokenAndRefreshCookie() throws Exception {
+    @Test
+    void login_ShouldReturnAccessTokenAndRefreshCookie() throws Exception {
 
-		when(authService.login(any(), anyString()))
-				.thenReturn(new AuthResponseDto("access-token-123", "refresh-token-123"));
+        when(authService.login(any(), anyString()))
+                .thenReturn(new AuthResponseDto("access-token-123", "refresh-token-123"));
 
-		mockMvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON).content("""
-				{
-				    "email": "surjith@example.com",
-				    "password": "Password@123"
-				}
-				""").with(csrf()).with(request -> {
-			request.setRemoteAddr("192.168.1.10");
-			return request;
-		})).andExpect(status().isOk()).andExpect(jsonPath("$.accessToken").value("access-token-123"))
-				.andExpect(jsonPath("$.tokenType").value("Bearer")).andExpect(jsonPath("$.refreshToken").doesNotExist())
-				.andExpect(header().string(HttpHeaders.SET_COOKIE,
-						org.hamcrest.Matchers.containsString("jobtrack_refresh=refresh-token-123")))
-				.andExpect(header().string(HttpHeaders.SET_COOKIE, org.hamcrest.Matchers.containsString("HttpOnly")))
-				.andExpect(
-						header().string(HttpHeaders.SET_COOKIE, org.hamcrest.Matchers.containsString("SameSite=Lax")));
+        mockMvc.perform(post("/api/v1/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "email": "surjith@example.com",
+                            "password": "Password@123"
+                        }
+                        """)
+                .with(csrf())
+                .with(request -> {
+                    request.setRemoteAddr("192.168.1.10");
+                    return request;
+                }))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accessToken").value("access-token-123"))
+                .andExpect(jsonPath("$.tokenType").value("Bearer"))
+                .andExpect(jsonPath("$.refreshToken").doesNotExist())
+                .andExpect(header().string(HttpHeaders.SET_COOKIE,
+                        org.hamcrest.Matchers.containsString("jobtrack_refresh=refresh-token-123")))
+                .andExpect(header().string(HttpHeaders.SET_COOKIE,
+                        org.hamcrest.Matchers.containsString("HttpOnly")))
+                .andExpect(header().string(HttpHeaders.SET_COOKIE,
+                        org.hamcrest.Matchers.containsString("SameSite=Lax")));
 
-		verify(authService).login(any(), eq("192.168.1.10"));
-	}
+        verify(authService).login(any(), eq("192.168.1.10"));
+    }
 
-	@Test
-	void login_ShouldReturnBadRequestForInvalidCredentialsRequest() throws Exception {
+    @Test
+    void login_ShouldReturnBadRequestForInvalidCredentialsRequest() throws Exception {
 
-		mockMvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON).content("""
-				{
-				    "email": "invalid-email",
-				    "password": ""
-				}
-				""").with(csrf())).andExpect(status().isBadRequest());
+        mockMvc.perform(post("/api/v1/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "email": "invalid-email",
+                            "password": ""
+                        }
+                        """)
+                .with(csrf()))
+                .andExpect(status().isBadRequest());
 
-		verifyNoInteractions(authService);
-	}
+        verifyNoInteractions(authService);
+    }
 
-	@Test
-	void refresh_ShouldReturnUnauthorizedWhenCookieIsMissing() throws Exception {
+    @Test
+    void refresh_ShouldReturnUnauthorizedWhenCookieIsMissing() throws Exception {
 
-		mockMvc.perform(post("/api/v1/auth/refresh").with(csrf())).andExpect(status().isUnauthorized());
+        mockMvc.perform(post("/api/v1/auth/refresh").with(csrf()))
+                .andExpect(status().isUnauthorized());
 
-		verifyNoInteractions(authService);
-	}
+        verifyNoInteractions(authService);
+    }
 
-	@Test
-	void refresh_ShouldReturnNewAccessTokenAndRefreshCookie() throws Exception {
+    @Test
+    void refresh_ShouldReturnNewAccessTokenAndRefreshCookie() throws Exception {
 
-		when(authService.refresh("old-refresh-token"))
-				.thenReturn(new AuthResponseDto("new-access-token", "new-refresh-token"));
+        when(authService.refresh("old-refresh-token"))
+                .thenReturn(new AuthResponseDto("new-access-token", "new-refresh-token"));
 
-		mockMvc.perform(
-				post("/api/v1/auth/refresh").cookie(new Cookie("jobtrack_refresh", "old-refresh-token")).with(csrf()))
-				.andExpect(status().isOk()).andExpect(jsonPath("$.accessToken").value("new-access-token"))
-				.andExpect(jsonPath("$.refreshToken").doesNotExist())
-				.andExpect(header().string(HttpHeaders.SET_COOKIE,
-						org.hamcrest.Matchers.containsString("jobtrack_refresh=new-refresh-token")))
-				.andExpect(header().string(HttpHeaders.SET_COOKIE, org.hamcrest.Matchers.containsString("HttpOnly")));
+        mockMvc.perform(post("/api/v1/auth/refresh")
+                .cookie(new Cookie("jobtrack_refresh", "old-refresh-token"))
+                .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accessToken").value("new-access-token"))
+                .andExpect(jsonPath("$.refreshToken").doesNotExist())
+                .andExpect(header().string(HttpHeaders.SET_COOKIE,
+                        org.hamcrest.Matchers.containsString("jobtrack_refresh=new-refresh-token")))
+                .andExpect(header().string(HttpHeaders.SET_COOKIE,
+                        org.hamcrest.Matchers.containsString("HttpOnly")));
 
-		verify(authService).refresh("old-refresh-token");
-	}
+        verify(authService).refresh("old-refresh-token");
+    }
 
-	@Test
-	void logout_ShouldRevokeRefreshTokenAndClearCookie() throws Exception {
+    @Test
+    void logout_ShouldRevokeRefreshTokenAndClearCookie() throws Exception {
 
-		mockMvc.perform(
-				post("/api/v1/auth/logout").cookie(new Cookie("jobtrack_refresh", "refresh-token")).with(csrf()))
-				.andExpect(status().isOk()).andExpect(content().string("Logged out successfully"))
-				.andExpect(header().string(HttpHeaders.SET_COOKIE, org.hamcrest.Matchers.containsString("Max-Age=0")));
+        mockMvc.perform(post("/api/v1/auth/logout")
+                .cookie(new Cookie("jobtrack_refresh", "refresh-token"))
+                .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Logged out successfully"))
+                .andExpect(header().string(HttpHeaders.SET_COOKIE,
+                        org.hamcrest.Matchers.containsString("Max-Age=0")));
 
-		verify(authService).logout("refresh-token");
-	}
+        verify(authService).logout("refresh-token");
+    }
 
-	@Test
-	void logout_ShouldNotCallServiceWhenCookieIsMissing() throws Exception {
+    @Test
+    void logout_ShouldNotCallServiceWhenCookieIsMissing() throws Exception {
 
-		mockMvc.perform(post("/api/v1/auth/logout").with(csrf())).andExpect(status().isOk())
-				.andExpect(content().string("Logged out successfully"));
+        mockMvc.perform(post("/api/v1/auth/logout").with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Logged out successfully"));
 
-		verify(authService, never()).logout(anyString());
-	}
+        verify(authService, never()).logout(anyString());
+    }
 
-	@Test
-	void logoutAll_ShouldRevokeAllSessionsForAuthenticatedUser() throws Exception {
+    @Test
+    void logoutAll_ShouldRevokeAllSessionsForAuthenticatedUser() throws Exception {
 
-		mockMvc.perform(post("/api/v1/auth/logout-all").with(user("surjith@example.com")).with(csrf()))
-				.andExpect(status().isOk()).andExpect(content().string("Logged out from all devices successfully"))
-				.andExpect(header().string(HttpHeaders.SET_COOKIE, org.hamcrest.Matchers.containsString("Max-Age=0")));
+        mockMvc.perform(post("/api/v1/auth/logout-all")
+                .with(user("surjith@example.com"))
+                .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Logged out from all devices successfully"))
+                .andExpect(header().string(HttpHeaders.SET_COOKIE,
+                        org.hamcrest.Matchers.containsString("Max-Age=0")));
 
-		verify(authService).logoutAll("surjith@example.com");
-	}
+        verify(authService).logoutAll("surjith@example.com");
+    }
 
-	@Test
-	void changePassword_ShouldReturnSuccess() throws Exception {
+    @Test
+    void changePassword_ShouldReturnSuccess() throws Exception {
 
-		mockMvc.perform(put("/api/v1/auth/change-password").contentType(MediaType.APPLICATION_JSON).content("""
-				{
-				    "currentPassword": "OldPassword@123",
-				    "newPassword": "NewPassword@123"
-				}
-				""").with(user("surjith@example.com")).with(csrf())).andExpect(status().isOk())
-				.andExpect(content().string("Password changed successfully"));
+        mockMvc.perform(put("/api/v1/auth/change-password")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "currentPassword": "OldPassword@123",
+                            "newPassword": "NewPassword@123"
+                        }
+                        """)
+                .with(user("surjith@example.com"))
+                .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Password changed successfully"));
 
-		verify(userService).changePassword(eq("surjith@example.com"), any());
-	}
+        verify(userService).changePassword(eq("surjith@example.com"), any());
+    }
 
-	@Test
-	void changePassword_ShouldReturnBadRequestForInvalidRequest() throws Exception {
+    @Test
+    void changePassword_ShouldReturnBadRequestForInvalidRequest() throws Exception {
 
-		mockMvc.perform(put("/api/v1/auth/change-password").contentType(MediaType.APPLICATION_JSON).content("""
-				{
-				    "currentPassword": "",
-				    "newPassword": "123"
-				}
-				""").with(user("surjith@example.com")).with(csrf())).andExpect(status().isBadRequest());
+        mockMvc.perform(put("/api/v1/auth/change-password")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "currentPassword": "",
+                            "newPassword": "123"
+                        }
+                        """)
+                .with(user("surjith@example.com"))
+                .with(csrf()))
+                .andExpect(status().isBadRequest());
 
-		verifyNoInteractions(userService);
-	}
+        verifyNoInteractions(userService);
+    }
 
-	@Test
-	void forgotPassword_ShouldReturnGenericSuccessMessage() throws Exception {
+    @Test
+    void forgotPassword_ShouldReturnGenericSuccessMessage() throws Exception {
 
-		when(forgotPasswordRateLimiter.isAllowed("192.168.1.10")).thenReturn(true);
+        when(forgotPasswordRateLimiter.isAllowed("192.168.1.10")).thenReturn(true);
 
-		mockMvc.perform(post("/api/v1/auth/forgot-password").contentType(MediaType.APPLICATION_JSON).content("""
-				{
-				    "email": "surjith@example.com"
-				}
-				""").with(csrf()).with(request -> {
-			request.setRemoteAddr("192.168.1.10");
-			return request;
-		})).andExpect(status().isOk())
-				.andExpect(content().string("If the account exists, a password reset link has been sent."));
+        mockMvc.perform(post("/api/v1/auth/forgot-password")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "email": "surjith@example.com"
+                        }
+                        """)
+                .with(csrf())
+                .with(request -> {
+                    request.setRemoteAddr("192.168.1.10");
+                    return request;
+                }))
+                .andExpect(status().isOk())
+                .andExpect(content().string(
+                        "If the account exists, a password reset link has been sent."));
 
-		verify(forgotPasswordRateLimiter).isAllowed("192.168.1.10");
-		verify(passwordResetService).createResetToken("surjith@example.com");
-	}
+        verify(forgotPasswordRateLimiter).isAllowed("192.168.1.10");
+        verify(passwordResetService).createResetToken("surjith@example.com");
+    }
 
-	@Test
-	void forgotPassword_ShouldReturnTooManyRequestsWhenRateLimited() throws Exception {
+    @Test
+    void forgotPassword_ShouldReturnTooManyRequestsWhenRateLimited() throws Exception {
 
-		when(forgotPasswordRateLimiter.isAllowed("192.168.1.10")).thenReturn(false);
+        when(forgotPasswordRateLimiter.isAllowed("192.168.1.10")).thenReturn(false);
 
-		mockMvc.perform(post("/api/v1/auth/forgot-password").contentType(MediaType.APPLICATION_JSON).content("""
-				{
-				    "email": "surjith@example.com"
-				}
-				""").with(csrf()).with(request -> {
-			request.setRemoteAddr("192.168.1.10");
-			return request;
-		})).andExpect(status().isTooManyRequests())
-				.andExpect(content().string("Too many password reset requests. Please try again later."));
+        mockMvc.perform(post("/api/v1/auth/forgot-password")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "email": "surjith@example.com"
+                        }
+                        """)
+                .with(csrf())
+                .with(request -> {
+                    request.setRemoteAddr("192.168.1.10");
+                    return request;
+                }))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(content().string(
+                        "Too many password reset requests. Please try again later."));
 
-		verify(forgotPasswordRateLimiter).isAllowed("192.168.1.10");
-		verifyNoInteractions(passwordResetService);
-	}
+        verify(forgotPasswordRateLimiter).isAllowed("192.168.1.10");
+        verifyNoInteractions(passwordResetService);
+    }
 
-	@Test
-	void forgotPassword_ShouldReturnBadRequestForInvalidEmail() throws Exception {
+    @Test
+    void forgotPassword_ShouldReturnBadRequestForInvalidEmail() throws Exception {
 
-		mockMvc.perform(post("/api/v1/auth/forgot-password").contentType(MediaType.APPLICATION_JSON).content("""
-				{
-				    "email": "invalid-email"
-				}
-				""").with(csrf())).andExpect(status().isBadRequest());
+        mockMvc.perform(post("/api/v1/auth/forgot-password")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "email": "invalid-email"
+                        }
+                        """)
+                .with(csrf()))
+                .andExpect(status().isBadRequest());
 
-		verifyNoInteractions(forgotPasswordRateLimiter, passwordResetService);
-	}
+        verifyNoInteractions(forgotPasswordRateLimiter, passwordResetService);
+    }
 
-	@Test
-	void resetPassword_ShouldReturnSuccess() throws Exception {
+    @Test
+    void resetPassword_ShouldReturnSuccess() throws Exception {
 
-		mockMvc.perform(post("/api/v1/auth/reset-password").contentType(MediaType.APPLICATION_JSON).content("""
-				{
-				    "token": "valid-reset-token",
-				    "newPassword": "NewPassword@123"
-				}
-				""").with(csrf())).andExpect(status().isOk())
-				.andExpect(content().string("Password reset successfully"));
+        mockMvc.perform(post("/api/v1/auth/reset-password")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "token": "valid-reset-token",
+                            "newPassword": "NewPassword@123"
+                        }
+                        """)
+                .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Password reset successfully"));
 
-		verify(passwordResetService).resetPassword(any());
-	}
+        verify(passwordResetService).resetPassword(any());
+    }
 
-	@Test
-	void resetPassword_ShouldReturnBadRequestForInvalidRequest() throws Exception {
+    @Test
+    void resetPassword_ShouldReturnBadRequestForInvalidRequest() throws Exception {
 
-		mockMvc.perform(post("/api/v1/auth/reset-password").contentType(MediaType.APPLICATION_JSON).content("""
-				{
-				    "token": "",
-				    "newPassword": "123"
-				}
-				""").with(csrf())).andExpect(status().isBadRequest());
+        mockMvc.perform(post("/api/v1/auth/reset-password")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "token": "",
+                            "newPassword": "123"
+                        }
+                        """)
+                .with(csrf()))
+                .andExpect(status().isBadRequest());
 
-		verifyNoInteractions(passwordResetService);
-	}
+        verifyNoInteractions(passwordResetService);
+    }
 
-	@Test
-	void csrf_ShouldReturnNoContent() throws Exception {
+    @Test
+    void csrf_ShouldReturnToken() throws Exception {
 
-		mockMvc.perform(get("/api/v1/auth/csrf")).andExpect(status().isNoContent());
-	}
+        mockMvc.perform(get("/api/v1/auth/csrf"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.token").isNotEmpty());
+    }
 }
