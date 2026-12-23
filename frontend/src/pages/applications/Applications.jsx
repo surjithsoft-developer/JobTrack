@@ -81,10 +81,6 @@ function formatSalary(min, max) {
   return `Up to ₹${format(max)}`;
 }
 
-/* =========================================
-   CUSTOM DROPDOWN
-========================================= */
-
 function CustomDropdown({
   value,
   options,
@@ -181,10 +177,6 @@ function CustomDropdown({
     </div>
   );
 }
-
-/* =========================================
-   DELETE CONFIRMATION MODAL
-========================================= */
 
 function DeleteApplicationModal({
   application,
@@ -297,10 +289,6 @@ function DeleteApplicationModal({
   );
 }
 
-/* =========================================
-   PAGINATION
-========================================= */
-
 function ApplicationsPagination({ currentPage, totalPages, onPageChange }) {
   if (totalPages <= 1) return null;
 
@@ -353,10 +341,6 @@ function ApplicationsPagination({ currentPage, totalPages, onPageChange }) {
     </nav>
   );
 }
-
-/* =========================================
-   APPLICATIONS PAGE
-========================================= */
 
 function Applications() {
   const navigate = useNavigate();
@@ -505,8 +489,6 @@ function Applications() {
   return (
     <DashboardLayout>
       <div className="applications-page">
-        {/* PAGE HEADER */}
-
         <header className="applications-page__header" data-reveal>
           <div>
             <p className="dashboard-eyebrow">JOB SEARCH WORKSPACE</p>
@@ -521,8 +503,6 @@ function Applications() {
             <strong>{applications.length}</strong>
           </div>
         </header>
-
-        {/* SEARCH AND FILTER TOOLBAR */}
 
         <section className="applications-toolbar" data-reveal>
           <div className="applications-search">
@@ -574,8 +554,6 @@ function Applications() {
           </div>
         </section>
 
-        {/* RESULTS HEADING */}
-
         <div className="applications-results-heading" data-reveal>
           <div>
             <h2>Your Applications</h2>
@@ -596,8 +574,6 @@ function Applications() {
             </button>
           )}
         </div>
-
-        {/* PAGE STATES */}
 
         {isLoading ? (
           <div className="applications-state" data-reveal>
@@ -657,8 +633,6 @@ function Applications() {
           </div>
         ) : (
           <>
-            {/* APPLICATION CARDS */}
-
             <section
               key={`applications-page-${currentPage}`}
               className="applications-list"
@@ -777,16 +751,12 @@ function Applications() {
           </>
         )}
 
-        {/* EDIT MODAL */}
-
         {editingApplication && (
           <EditApplicationModal
             application={editingApplication}
             onClose={() => setEditingApplication(null)}
           />
         )}
-
-        {/* DELETE CONFIRMATION */}
 
         {deletingApplication && (
           <DeleteApplicationModal

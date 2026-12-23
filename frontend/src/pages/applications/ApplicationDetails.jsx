@@ -620,8 +620,6 @@ function ApplicationDetails() {
         </section>
 
         <div className="application-details-grid" data-reveal-stagger>
-          {/* INTERVIEWS */}
-
           <section
             className="application-details-card application-details-interviews"
             style={{ "--application-card-index": 0 }}
@@ -672,8 +670,6 @@ function ApplicationDetails() {
               </div>
             </div>
           </section>
-
-          {/* NOTES */}
 
           <section
             className="application-details-card application-details-notes"
@@ -828,8 +824,6 @@ function ApplicationDetails() {
             )}
           </section>
 
-          {/* DOCUMENTS */}
-
           <section
             className="application-details-card application-details-documents"
             style={{ "--application-card-index": 2 }}
@@ -982,8 +976,6 @@ function ApplicationDetails() {
             )}
           </section>
 
-          {/* APPLICATION ACTIVITY */}
-
           <section
             className="application-details-card application-details-activity"
             style={{ "--application-card-index": 3 }}
@@ -1000,8 +992,6 @@ function ApplicationDetails() {
           </section>
         </div>
 
-        {/* INTERVIEW MODALS */}
-
         {isScheduleModalOpen && (
           <ScheduleInterviewModal
             application={application}
@@ -1016,8 +1006,6 @@ function ApplicationDetails() {
           />
         )}
       </div>
-
-      {/* DELETE CONFIRMATION MODAL */}
 
       {deleteTarget &&
         createPortal(
